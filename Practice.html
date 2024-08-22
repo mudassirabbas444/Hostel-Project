@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Registration Form</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        body {
+            font-family:'Poppins',sans-serif;
+            background: linear-gradient(135deg, #bda3aa, #5550f7);
+            display: flex;
+            /* height: 100vh; */
+            justify-content: center;
+            padding: 10px;
+        }
+
+
+
+        .container .title {
+            font-size: 25px;
+            font-weight: 500;
+            text-align: center;
+            margin-top: 20px;
+            color: #333;
+            position: relative;
+
+        }
+        .container .title::before{
+            content: '';
+            position: absolute ;
+            bottom: -5px;
+            height: 4px;
+            width: 50px;
+        
+            border-radius: 5px;
+            background: linear-gradient(135deg, #bea4ab, #5550f7);
+
+        }
+        
+
+        .container{
+            max-width: 700px;
+            width: 100%;
+            margin:  auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            
+        }
+
+        .container form .user-details{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        form .user-details .input-box{
+            width: calc(100% / 2 - 20px);
+
+        }
+        .user-details .input-box input:not([type="file"]){
+            height: 45px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            font-size: 16px;
+            border-bottom-width: 2px ;
+            align-items: center;
+            transition:all 0.3s ease-in-out;
+
+        }
+
+        .user-details .input-box input:focus,
+        .user-details .input-box input:valid{
+            border-color: #bda3aa ;
+        }
+
+
+        span{
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .required:after {
+            content: " *";
+            color: red;
+        }
+
+        /* input[type="text"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="date"] {
+            
+            width: 580px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            align-items: center;
+            transition:all 0.3s ease-in-out;
+        } */
+
+        input:hover{ 
+            
+            transform: scale(1.03);
+
+        }
+        #Register {
+            height: 100%;
+            width: 100%;
+            outline:none;
+            background: linear-gradient(135deg, #bea4ab, #5550f7);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition:all 0.3s ease-in-out;
+        }
+
+        #Register:hover {
+            background: linear-gradient(-135deg, #bea4ab, #5550f7);
+            transform: scale(1.03);
+            
+        }
+
+        p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .profile-picture-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .profile-picture-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        @media (max-width: 584px) {
+            .container{
+                max-width: 100%;}
+            form .user-details .input-box{
+                margin-bottom: 15px;
+                width: 100%;}
+                
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <div class="title">Registration</div>
+    <br>
+    <br>
+    <form action="process_registration.php" method="post" enctype="multipart/form-data">
+        <div class="user-details">
+            
+            
+            
+    
+            <div class="input-box"><span for="name" class="required">Name:</span>
+                <input type="text" id="name" name="name" required>
+            </div>
+    
+            <div class="input-box"><span class="required">Father Name:</span>
+                <input type="text" id="fatherName" name="fatherName" required>
+            </div>
+            
+            <div class="input-box">
+            <span  class="required">C.N.I.C No:</span>
+            <input type="text" id="cnic" name="cnic" required></div>
+    
+            <div class="input-box">
+            <span  class="required">Phone:</span>
+            <input type="tel" id="phone" name="phone" required></div>
+    
+            <div class="input-box">
+            <span class="notRequired" >Guardian Phone:</span>
+            <input type="tel" id="guardianPhone" name="guardianPhone"></div>
+    
+            <div class="input-box">
+            <span  class="required">Rent:</span>
+            <input type="number" id="rent" name="rent" required></div>
+    
+            <div class="input-box">
+            <span  class="required">Security:</span>
+            <input type="number" id="security" name="security" required></div>
+    
+            <div class="input-box">
+            <span  class="required">Permanent Address:</span>
+            <input type="text" id="permanentAddress" name="permanentAddress" required></div>
+    
+            <div class="input-box">
+            <span class="notRequired" >Institution Name:</span>
+            <input type="text" id="institutionName" name="institutionName"></div>
+    
+            <div class="input-box">
+            <span class="required">Date of Joining:</span>
+            <input type="date" id="dateOfJoining" name="dateOfJoining" required></div>
+    
+            <div class="input-box">
+            <span class="notRequired" >Date of Leaving:</span>
+            <input type="date" id="dateOfLeaving" name="dateOfLeaving"></div>
+    
+            <div class="input-box">
+            <span  class="required">Allotted Room:</span>
+            <input type="text" id="allottedRoom" name="allottedRoom" required></div>
+    
+            <div class="input-box">
+            <span class="notRequired" >Sub Meter Reading:</span>
+            <input type="number" id="subMeterReading" name="subMeterReading"></div>
+    
+            <!-- <label for="applicantSignature" class="required">Signature of Applicant:</label>
+            <input type="text" id="applicantSignature" name="applicantSignature" required><br> -->
+    
+            <div class="input-box">
+            <span  class="required">Verified By:</span>
+            <input type="text" id="verifiedBy" name="verifiedBy" required>
+            </div>
+
+            <div class="input-box">
+                <span >Profile Picture:</span>
+                <input type="file" id="profilePicture" name="profilePicture" accept="image/*" onchange="previewImage(this)">
+                
+                <button id="upload" class="upButton" type="button" onclick="document.getElementById('profilePicture').click()">Upload Picture</button>
+            </div>
+    
+        </div>
+
+        <!-- Add any additional notes or instructions here -->
+        <p><b>Note: It is compulsory to follow rules/instructions given by the Hostel.</b></p>
+
+        <button id="Register" class="upButton" type="submit" value=Submit>Register</button>
+    </form>
+    </div>
+    <script>
+        function previewImage(input) {
+            const preview = document.getElementById('profilePicturePreview');
+            const image = document.getElementById('previewImage');
+
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    image.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
