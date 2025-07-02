@@ -1,0 +1,116 @@
+
+body {
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(135deg, #bda3aa, #5550f7);
+    display: flex;
+    margin: 0;
+    justify-content: center;
+    padding: 10px;
+}
+.container{
+    max-width: 700px;
+    width: 100%;
+    margin-left: 250px;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    
+}
+.sidebar {
+    width: 250px;
+    background-color: #ffffff;
+    border-right: 1px solid #ddd;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    transition: width 0.3s ease-in-out;
+    overflow: hidden;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 250px;
+    padding-top: 20px;
+    z-index: 1;
+
+}
+
+.sidebar.hidden {
+    width: 0px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 20px;
+    font-weight: 500;
+    color: #333;
+    position: relative;
+}
+
+.menu-toggle {
+    background-color: transparent;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 10px;
+    left: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.sidebar.hidden .menu-toggle {
+    transform: rotate(180deg);
+}
+
+.sidebar a {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar a{
+    padding: 15px 20px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar a:hover {
+    background-color: #f2f2f2;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    display: block;
+    width: 100%;
+}
+
+.sidebar a.logout {
+    background: linear-gradient(135deg, #bea4ab, #5550f7);
+    color: #fff;
+    border: none;
+    width: 80%;
+    margin-left: 10px;
+    position:relative;
+    top: 180px;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+    
+}
+
+.sidebar a.logout:hover {
+    background: linear-gradient(-135deg, #bea4ab, #5550f7);
+    transform: scale(1.05);
+}
+
+.container {
+    flex: 1;
+    padding: 20px;
+}
